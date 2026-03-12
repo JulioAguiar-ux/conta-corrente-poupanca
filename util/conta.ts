@@ -1,4 +1,3 @@
-
 export class Conta {     
     //  ! - cria um valor vazio para preencher depois
     private _numero!: number; 
@@ -6,6 +5,7 @@ export class Conta {
     private _tipo!: number;
     private _titular!: string;
     private _saldo!: number;
+    private _limite!: number;
  
 constructor() {
 
@@ -63,7 +63,17 @@ public set numero(valor: number) {
            this._saldo = valor
     }
 
+    public get limite(): number {
+        return this._limite;
+    }
 
+    public set limite(valor: number) {
+        this._limite = valor
+    }
+    
+    public depositar(valor: number): void {
+    this._saldo = this._saldo + valor;
+}
 
     public visualizar(): void{
         console.log("informações da conta da pessoa cadastrada")
@@ -71,6 +81,7 @@ public set numero(valor: number) {
         console.log(`agencia: ${this._agencia}`);
         console.log(`tipo: ${this._tipo}`);
         console.log(`titular: ${this._titular}`);
+        console.log(`limite: ${this._limite}`)
     }
  
 
